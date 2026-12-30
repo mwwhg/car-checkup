@@ -1,0 +1,238 @@
+{
+ "vehicle": {
+  "nickname": "Example car",
+  "model": "Example Hatch (an invented car)",
+  "year": 2012,
+  "engine": "1.8 petrol",
+  "transmission": "Automatic",
+  "vin": "EXAMPLE0000000001",
+  "vin_parts": [
+   [
+    "EXAMPLE",
+    "Maker and model (made up)"
+   ],
+   [
+    "0000000001",
+    "Serial number (made up)"
+   ]
+  ],
+  "market": "Nowhere",
+  "colour": "Green"
+ },
+ "adapter": {
+  "name": "OBDII",
+  "address": null
+ },
+ "protocol": "6",
+ "rpm": {
+  "max": 7000,
+  "red": 6500
+ },
+ "ecus": [
+  {
+   "req": "7E0",
+   "rx": "7E8",
+   "name": "Engine",
+   "software": null
+  },
+  {
+   "req": "7E1",
+   "rx": "7E9",
+   "name": "Transmission",
+   "software": null
+  }
+ ],
+ "live": {
+  "7E8": [
+   "0C",
+   "0D",
+   "05",
+   "06",
+   "07",
+   "10",
+   "42"
+  ],
+  "7E9": [
+   "0C",
+   "0D",
+   "05",
+   "42"
+  ]
+ },
+ "modules": [
+  {
+   "req": "740",
+   "rx": "748",
+   "name": "ABS and stability control",
+   "job": "Stops the wheels locking under hard braking and helps stop skids.",
+   "location": "engine-bay",
+   "confidence": "high",
+   "part": "EX-2040-A1",
+   "hw": null,
+   "serial": null
+  },
+  {
+   "req": "745",
+   "rx": "74D",
+   "name": "Airbag computer",
+   "job": "Decides when to fire airbags and seatbelt tensioners.",
+   "location": "centre-tunnel",
+   "confidence": "high",
+   "part": "EX-2045-A1",
+   "hw": null,
+   "serial": null
+  },
+  {
+   "req": "750",
+   "rx": "758",
+   "name": "Electric power steering",
+   "job": "The electric motor that makes the steering light to turn.",
+   "location": "steering-column",
+   "confidence": "high",
+   "part": "EX-2050-B2",
+   "hw": null,
+   "serial": null
+  },
+  {
+   "req": "7A0",
+   "rx": "7A8",
+   "name": "Instrument cluster",
+   "job": "Runs the dials and warning lights in front of you.",
+   "location": "dash",
+   "confidence": "high",
+   "part": "EX-20A0-C1",
+   "hw": null,
+   "serial": null
+  },
+  {
+   "req": "7B0",
+   "rx": "7B8",
+   "name": "Body computer",
+   "job": "Lights, wipers and central locking.",
+   "location": "dash-left",
+   "confidence": "medium",
+   "part": null,
+   "hw": null,
+   "serial": null
+  },
+  {
+   "req": "7C0",
+   "rx": "7C8",
+   "name": "Unknown (answered, but gave no part number)",
+   "job": "Not identified yet.",
+   "location": "rear",
+   "confidence": "low",
+   "part": null,
+   "hw": null,
+   "serial": null
+  },
+  {
+   "req": "7E0",
+   "rx": "7E8",
+   "name": "Engine computer",
+   "job": "Fuel, spark and emissions.",
+   "location": "engine-bay",
+   "confidence": "high",
+   "part": "EX-20E0-D4",
+   "hw": null,
+   "serial": null
+  },
+  {
+   "req": "7E1",
+   "rx": "7E9",
+   "name": "Transmission computer",
+   "job": "Chooses gears in the automatic.",
+   "location": "engine-bay",
+   "confidence": "high",
+   "part": "EX-20E1-A2",
+   "hw": null,
+   "serial": null
+  }
+ ],
+ "normal": {
+  "07": "The long-term fuel correction. Within about 10 % either way is normal. This car is adding far more, which matches its P0171 code."
+ },
+ "codes": {
+  "P0171": {
+   "title": "Engine is running lean (too much air, not enough fuel)",
+   "means": "The engine computer is adding a lot of extra fuel to keep the mixture right. Usually air is leaking in after the air flow sensor.",
+   "best": "Look for a split or loose air hose between the air filter and the engine, with the engine off and cool. It is the cheapest cause and easy to see.",
+   "other": [
+    "Clean the air flow sensor with cleaner made for it.",
+    "A workshop can find a small leak with a smoke test, which is quicker than guessing at parts.",
+    "You can wait a short while, but a long-running lean mixture can damage the catalytic converter."
+   ],
+   "ask": "P0171. Smoke test the intake for leaks, then check the air flow sensor and fuel pressure.",
+   "source": "SAE J2012 standard definition",
+   "diy": true
+  },
+  "P0420": {
+   "title": "Catalytic converter is not cleaning the exhaust well enough",
+   "means": "The sensor after the converter sees nearly the same gas as the one before it.",
+   "best": "Fix the lean mixture (P0171) first, then clear and drive for a week. A lean engine can set this code by itself.",
+   "other": [
+    "Do not buy a new converter on this code alone. It is the most expensive guess."
+   ],
+   "ask": "P0420, with P0171. Fix the lean fault first, then test the converter before quoting for a new one.",
+   "source": "SAE J2012 standard definition"
+  },
+  "C0035-13": {
+   "title": "Left front wheel speed sensor: open circuit",
+   "means": "The ABS computer lost the signal from the left front wheel for a while. It is not failing now.",
+   "best": "Have the sensor plug and cable behind the left front wheel checked. If the ABS light is on, normal brakes still work, but the wheels can lock in hard braking.",
+   "ask": "C0035-13, intermittent. Check the left front wheel speed sensor, its connector and its cable.",
+   "source": "SAE J2012 standard definition"
+  }
+ },
+ "symptoms": [
+  {
+   "id": "whistle",
+   "title": "Whistle from the engine at idle",
+   "why": "Often air being sucked in through a split hose, which would also explain the lean code.",
+   "ask": "Whistle at idle. Check the intake hoses and gaskets for leaks."
+  }
+ ],
+ "service": [
+  {
+   "id": "recall",
+   "on": true,
+   "text": "Check for open recalls by VIN."
+  },
+  {
+   "id": "oil",
+   "on": true,
+   "text": "Engine oil and filter. Note the old oil level and condition."
+  },
+  {
+   "id": "plugs",
+   "on": true,
+   "text": "Spark plugs: replace if there is no record of it."
+  },
+  {
+   "id": "brakefluid",
+   "on": true,
+   "text": "Brake fluid: test, and replace if there is no record of it."
+  },
+  {
+   "id": "inspect",
+   "on": true,
+   "text": "Inspect brakes, tyres, steering, suspension, drive belt and hoses."
+  },
+  {
+   "id": "battery",
+   "on": false,
+   "text": "Battery test under load."
+  },
+  {
+   "id": "air",
+   "on": false,
+   "text": "Engine air filter and cabin (pollen) filter."
+  }
+ ],
+ "recall": {
+  "title": "Check for open recalls",
+  "text": "Recall repairs are usually free. In the United States you can look yours up by VIN. Other countries have their own site.",
+  "url": "https://www.nhtsa.gov/recalls",
+  "link": "NHTSA recall lookup"
+ }
+}

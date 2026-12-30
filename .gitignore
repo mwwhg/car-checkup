@@ -1,0 +1,14 @@
+# Your cars stay on your computer: they hold your VIN and serial numbers. Only the example is shared.
+/cars/*
+!/cars/example/
+/cars/example/resolutions.json
+*.log
+*.bak
+*.pdf
+/*.txt
+!/requirements.txt
+.venv/
+__pycache__/
+*.tmp
+.DS_Store
+.claude/settings.local.json
