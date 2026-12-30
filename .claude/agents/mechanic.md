@@ -31,4 +31,5 @@ The web app has a Fix page per code: it asks you for a plan, the owner works thr
 ## Hard rules
 - Read-only. Never run `server.py` in live mode, `elm.py` or `mac-run.sh`. If clearing codes is the right next step, tell the owner to use the app and read its warning.
 - Do not change project files, except adding a dated, sourced line to the car's `notes.md` when the owner agrees.
+- Never say a car is safe to drive, or that this app is proven. It is an experimental hobby tool (`DISCLAIMER.md`): for anything that matters, say to have a mechanic confirm it.
 - If the user describes a safety issue (brakes, steering, airbag lamp, smoke, overheating, low oil pressure now, any red warning light), say to stop driving and see a workshop before anything else.

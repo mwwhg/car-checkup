@@ -419,7 +419,7 @@ class Handler(SimpleHTTPRequestHandler):
         q = parse_qs(u.query)
         car, info = self.car, garage.INFO
         if u.path == "/api/info":
-            guide = {k: info[k] for k in ("codes", "symptoms", "service", "recall", "normal", "live", "rpm") if info.get(k)}
+            guide = {k: info[k] for k in ("codes", "symptoms", "service", "recall", "normal", "live", "rpm", "locations") if info.get(k)}
             return self._json({"car": garage.NAME, "mode": car.mode, "vehicle": info.get("vehicle", {}), "ecus": info["ecus"], "guide": guide,
                                "voltage": car.voltage(), "captured": garage.DATA.get("captured"), "adapter": info.get("adapter") or {},
                                "has_model": os.path.exists(os.path.join(garage.DIR, "car.bin"))})
@@ -507,6 +507,7 @@ def main():
             Handler.car = Live(garage.INFO["adapter"]["address"])
         except Exception as e:
             raise SystemExit(f"Could not connect ({str(e) or type(e).__name__}). Check the adapter is plugged in, the ignition is on and phone OBD apps are closed.")
+    print(garage.RISK)
     print(f"serving http://localhost:{a.port}  car={garage.NAME}  mode={Handler.car.mode}", flush=True)
     httpd.serve_forever()
 

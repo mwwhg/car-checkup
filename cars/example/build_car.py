@@ -2,7 +2,7 @@
 
     python3 cars/example/build_car.py
 
-Copy it into your own car's folder and change the numbers to make a model of your car.
+To model your own car, use Blender: see docs/3d-car.md.
 
 car.bin, little-endian: three uint32 (0x31524143, vertex count, index count), then for every vertex a position (3 float32),
 then a normal (4 int8, last one 0), then a colour (4 uint8: red, green, blue, shine), then the triangle indices (uint32).

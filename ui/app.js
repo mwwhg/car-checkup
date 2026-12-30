@@ -226,6 +226,9 @@ function applyCar(info) {
   CODE_HELP = g.codes || {}; SYMPTOMS = g.symptoms || []; SERVICE = g.service || SERVICE_DEFAULT; LIVE_SET = g.live || {};
   NORMAL = { ...NORMAL_DEFAULT, ...g.normal };
   Object.assign(GAUGE['0C'], g.rpm);
+  for (const [place, spots] of Object.entries(g.locations || {})) {
+    if (LOC_NAME[place] && Array.isArray(spots) && spots.length && spots.every((s) => s?.length === 3 && s.every(Number.isFinite))) LOC[place] = spots;
+  }
   for (const e of info.ecus) ECU_NAME[e.rx] = e.name;
   document.querySelector('.rail-car').textContent = info.vehicle.nickname || info.vehicle.model || info.car;
   document.querySelector('.rail-sub').textContent = info.vehicle.engine || '';
@@ -780,7 +783,7 @@ document.addEventListener('visibilitychange', () => {
 
 // ---------------------------------------------------------------- 3D car (hand-written WebGL, no libraries)
 /* Only shown when the car folder has a car.bin. World: metres, +x forward, +y up, +z to the car's right.
-   Marker spots fit the bundled example; another model may need its own. */
+   Marker spots fit the bundled example. Another car can set its own with "locations" in car.json: applyCar(). */
 const LOC = {
   'engine-bay': [[1.65, 0.75, 0.1], [1.4, 0.8, 0.5], [1.4, 0.8, -0.5], [1.9, 0.6, -0.2]],
   'front-grille': [[2.2, 0.45, 0.0]],
@@ -825,7 +828,7 @@ function buildFloor(floorCol, shadowCol) {
   return { p: new Float32Array(P), n: new Float32Array(N), c: new Float32Array(C), count: P.length / 3 };
 }
 
-/** cars/example/build_car.py builds one and documents the layout. X forward, Y up, Z to the car's right, metres. */
+/** blender_export.py makes one from a Blender model. cars/example/build_car.py documents the layout. X forward, Y up, Z to the car's right, metres. */
 async function loadCar() {
   const r = await fetch('car.bin', { cache: 'no-cache' });
   if (!r.ok) throw new Error(`car.bin answered HTTP ${r.status}`);
@@ -1264,7 +1267,7 @@ function clearResult(entry, code) {
 /** Two-step clear with a typed reason. `st` holds this control's state between re-renders. */
 function clearControl(st, o) {
   const box = h('div', { class: 'clear-ctl' }, o.explain);
-  if (isLive()) box.append(h('p', { class: 'small', text: 'Needs the ignition on and the engine off, parked. An engine that stop-start has paused at the lights does not count as off.' }));
+  if (isLive()) box.append(h('p', { class: 'small', text: 'Needs the ignition on and the engine off, parked. An engine that stop-start has paused at the lights does not count as off. Clearing is experimental and at your own risk.' }));
   const again = () => { const fresh = clearControl(st, o); box.replaceWith(fresh); return fresh; };
   if (!isLive()) {
     box.append(h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn danger-outline', disabled: true, text: `${o.label}…` }),

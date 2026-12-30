@@ -361,6 +361,7 @@ async def setup(name, address=None, modules=False):
         adapter["address"], adapter["name"] = await find_adapter()
 
     data = {"captured": datetime.now().isoformat(timespec="seconds"), "obd": {}, "uds": {}}
+    print(garage.RISK)
     print("Connecting...")
     async with Elm(adapter["address"]) as e:
         try:

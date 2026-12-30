@@ -72,6 +72,7 @@ svg { flex: none; }
 .skip:focus { left: .5rem; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .noscript { padding: 2rem; }
+.legal { padding: 0 var(--pad) 2rem; color: var(--ink-dim); font-size: var(--t-xs); }
 
 /* ---------- buttons ---------- */
 .btn {
@@ -624,7 +625,7 @@ body:not(.eli5) .eli { display: none !important; }
 @media print {
   @page { size: A4; margin: 14mm; }
   body:has(#view-workshop:not([hidden])) { display: block; background: #fff; }
-  body:has(#view-workshop:not([hidden])) :is(.skip, .rail, .bar, .banner, .tabbar, .ask),
+  body:has(#view-workshop:not([hidden])) :is(.skip, .rail, .bar, .banner, .tabbar, .ask, .legal),
   #view-workshop > :not(.sheet) { display: none !important; }
   body:has(#view-workshop:not([hidden])) :is(.frame, main, #view-workshop) { display: block; margin: 0; padding: 0; max-width: none; }
   .sheet { border: 0; padding: 0; max-width: none; font-size: 10.5pt; }

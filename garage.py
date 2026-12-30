@@ -4,7 +4,7 @@ Each car is a folder, cars/<name>/:
   car.json          what the car is: adapter, protocol, computers, and optional advice (hand-editable)
   dataset.json      the newest readings (written by setup and by every live code read)
   notes.md          optional: what is known about this car, for the mechanic
-  car.bin           optional: 3D model for the Modules page
+  car.bin           optional: 3D model for the Modules page (docs/3d-car.md)
   resolutions.json  owner notes and code clears (written by the app)
 """
 import json
@@ -16,6 +16,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CARS = os.path.join(HERE, "cars")
 EXAMPLE = "example"
 PY = r".venv\Scripts\python" if os.name == "nt" else ".venv/bin/python"  # for messages that say what to run
+
+RISK = "Car checkup is experimental. Use it at your own risk, and only when parked. See DISCLAIMER.md."
 
 # The loaded car. INFO is car.json, DATA is dataset.json. Always reach these as garage.INFO, never `from garage import INFO`.
 NAME, DIR, INFO, DATA = None, None, {}, {}
