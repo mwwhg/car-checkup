@@ -6,6 +6,20 @@ unless you use the optional AI mechanic.
 
 **Using a coding agent?** Point it at this file. Everything it needs is under [For coding agents](#for-coding-agents).
 
+## Download it
+
+With git:
+
+```bash
+git clone https://github.com/mwwhg/car-checkup.git
+```
+```bash
+cd car-checkup
+```
+
+Without git: on the [project page](https://github.com/mwwhg/car-checkup), choose **Code**, then **Download ZIP**. Unzip it and open a
+terminal in that folder. Run every command below from there.
+
 ## Try it without a car
 
 You need Python 3.10 or newer. The demo needs nothing else.
