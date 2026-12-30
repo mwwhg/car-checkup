@@ -156,6 +156,10 @@ car-checkup/
 │   ├── app.js              all the pages. `applyCar()` loads the facts about the car
 │   └── style.css           how it looks, light and dark
 │
+├── docs/
+│   ├── architecture.html   the diagram below, with notes
+│   └── architecture.svg    the picture of it in this file
+│
 ├── cars/
 │   ├── example/            the invented car used by the demo and the tests
 │   │   ├── car.json        what the car is, its computers, and advice
@@ -168,7 +172,13 @@ car-checkup/
 └── .claude/                for Claude Code: the mechanic's instructions, the /mechanic command, a demo launcher
 ```
 
-How it fits together: `elm.py` reads the car, `garage.py` stores and decodes what came back, and `server.py` serves it to `ui/`.
+### How it fits together
+
+![A web page talks to a local web app, which reads the car through a Bluetooth adapter, keeps the results in a folder on the same computer, and can optionally ask an AI mechanic](docs/architecture.svg)
+
+[docs/architecture.html](docs/architecture.html) is the same diagram with notes. Open it in a browser after downloading the project.
+
+`elm.py` reads the car, `garage.py` stores and decodes what came back, and `server.py` serves it to `ui/`.
 The app also writes `log.txt` (every adapter exchange) and `cars/<your-car>/resolutions.json` (notes and clears). Git ignores both.
 
 ## For coding agents

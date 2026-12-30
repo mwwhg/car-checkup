@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1000" height="584" viewBox="0 0 1000 584" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-title architecture-desc" id="architecture-root">
+        <title id="architecture-title">How Car checkup works</title>
+        <desc id="architecture-desc">A web page talks to a local web app, which reads the car through a Bluetooth adapter, keeps the results in a folder on the same computer, and can optionally ask an AI mechanic.</desc>
+        <defs>
+      <style>#architecture-root { --color-paper: #0b121c; --color-paper-2: #111b29; --color-ink: #e7edf5; --color-muted: #9daec4; --color-accent: #6ea8ff;
+      --font-title: "DIN Alternate", "Bahnschrift", "Roboto Condensed", "Arial Narrow", sans-serif;
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+      #architecture-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #architecture-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#architecture-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="architecture-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#9daec4"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#0b121c"/>
+        <rect x="24" y="132" width="688" height="392" rx="8" fill="#e7edf5" stroke="#e7edf5" stroke-width="0.8" fill-opacity="0.02" stroke-opacity="0.14"/>
+        <text x="40" y="149" fill="#7c8da6" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">YOUR COMPUTER</text>
+        <rect x="780" y="132" width="196" height="256" rx="8" fill="#e7edf5" stroke="#e7edf5" stroke-width="0.8" fill-opacity="0.02" stroke-opacity="0.14"/>
+        <text x="796" y="149" fill="#7c8da6" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">IN THE CAR</text>
+        <path d="M200,204 H288" fill="none" stroke="#9daec4" stroke-width="1.2" marker-end="url(#architecture-arrow)"/>
+        <path d="M448,204 H536" fill="none" stroke="#9daec4" stroke-width="1.2" marker-end="url(#architecture-arrow)"/>
+        <path d="M696,204 H796" fill="none" stroke="#9daec4" stroke-width="1.2" marker-end="url(#architecture-arrow)"/>
+        <path d="M876,236 V308" fill="none" stroke="#9daec4" stroke-width="1.2" marker-end="url(#architecture-arrow)"/>
+        <path d="M368,172 V96" fill="none" stroke="#9daec4" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#architecture-arrow)"/>
+        <path d="M344,236 V264 Q344,272 336,272 H128 Q120,272 120,280 V308" fill="none" stroke="#9daec4" stroke-width="1.2" marker-end="url(#architecture-arrow)"/>
+        <path d="M392,236 V308" fill="none" stroke="#9daec4" stroke-width="1.2" marker-end="url(#architecture-arrow)"/>
+        <path d="M616,236 V332 Q616,340 608,340 H448" fill="none" stroke="#9daec4" stroke-width="1.2" marker-end="url(#architecture-arrow)"/>
+        <path d="M200,340 H288" fill="none" stroke="#9daec4" stroke-width="1.2" marker-end="url(#architecture-arrow)"/>
+        <path d="M368,372 V444" fill="none" stroke="#9daec4" stroke-width="1.2" marker-end="url(#architecture-arrow)"/>
+        <rect x="214" y="184" width="60" height="12" rx="2" fill="#0b121c"/>
+        <text x="244" y="193" fill="#9daec4" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">LOCAL HTTP</text>
+        <rect x="464" y="184" width="56" height="12" rx="2" fill="#0b121c"/>
+        <text x="492" y="193" fill="#9daec4" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">LIVE MODE</text>
+        <rect x="712" y="184" width="68" height="12" rx="2" fill="#0b121c"/>
+        <text x="746" y="193" fill="#9daec4" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">BLUETOOTH LE</text>
+        <rect x="884" y="266" width="64" height="12" rx="2" fill="#0b121c"/>
+        <text x="916" y="275" fill="#9daec4" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">OBD-II PORT</text>
+        <rect x="376" y="108" width="56" height="12" rx="2" fill="#0b121c"/>
+        <text x="404" y="117" fill="#9daec4" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">QUESTIONS</text>
+        <rect x="210" y="252" width="44" height="12" rx="2" fill="#0b121c"/>
+        <text x="232" y="261" fill="#9daec4" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">DECODE</text>
+        <rect x="400" y="266" width="64" height="12" rx="2" fill="#0b121c"/>
+        <text x="432" y="275" fill="#9daec4" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">LOAD + SAVE</text>
+        <rect x="500" y="320" width="64" height="12" rx="2" fill="#0b121c"/>
+        <text x="532" y="329" fill="#9daec4" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">SETUP SAVES</text>
+        <rect x="224" y="320" width="40" height="12" rx="2" fill="#0b121c"/>
+        <text x="244" y="329" fill="#9daec4" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">READS</text>
+        <rect x="376" y="402" width="72" height="12" rx="2" fill="#0b121c"/>
+        <text x="412" y="411" fill="#9daec4" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">READ + WRITE</text>
+        <rect x="288" y="32" width="160" height="64" rx="6" fill="#0b121c"/>
+        <rect x="288" y="32" width="160" height="64" rx="6" fill="#e7edf5" stroke="#e7edf5" stroke-width="1" stroke-dasharray="4,3" fill-opacity="0.02" stroke-opacity="0.30"/>
+        <rect x="296" y="38" width="48" height="12" rx="2" fill="none" stroke="#e7edf5" stroke-width="0.8" stroke-opacity="0.30"/>
+        <text x="320" y="47" fill="#9daec4" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">OPTIONAL</text>
+        <text x="368" y="68" fill="#e7edf5" font-size="12" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">AI mechanic</text>
+        <text x="368" y="84" fill="#9daec4" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle">claude CLI → Anthropic</text>
+        <rect x="40" y="172" width="160" height="64" rx="6" fill="#0b121c"/>
+        <rect x="40" y="172" width="160" height="64" rx="6" fill="#9daec4" stroke="#7c8da6" stroke-width="1" fill-opacity="0.10"/>
+        <rect x="48" y="178" width="43" height="12" rx="2" fill="none" stroke="#e7edf5" stroke-width="0.8" stroke-opacity="0.30"/>
+        <text x="69.5" y="187" fill="#9daec4" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">BROWSER</text>
+        <text x="120" y="208" fill="#e7edf5" font-size="12" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Web page</text>
+        <text x="120" y="224" fill="#9daec4" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle">ui/app.js</text>
+        <rect x="288" y="172" width="160" height="64" rx="6" fill="#0b121c"/>
+        <rect x="288" y="172" width="160" height="64" rx="6" fill="#6ea8ff" stroke="#6ea8ff" stroke-width="1" fill-opacity="0.10"/>
+        <rect x="296" y="178" width="23" height="12" rx="2" fill="none" stroke="#e7edf5" stroke-width="0.8" stroke-opacity="0.30"/>
+        <text x="307.5" y="187" fill="#6ea8ff" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">APP</text>
+        <text x="368" y="208" fill="#e7edf5" font-size="12" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Local web app</text>
+        <text x="368" y="224" fill="#9daec4" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle">server.py · localhost</text>
+        <rect x="536" y="172" width="160" height="64" rx="6" fill="#0b121c"/>
+        <rect x="536" y="172" width="160" height="64" rx="6" fill="#111b29" stroke="#e7edf5" stroke-width="1"/>
+        <rect x="544" y="178" width="53" height="12" rx="2" fill="none" stroke="#e7edf5" stroke-width="0.8" stroke-opacity="0.30"/>
+        <text x="570.5" y="187" fill="#9daec4" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">BLUETOOTH</text>
+        <text x="616" y="208" fill="#e7edf5" font-size="12" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Adapter client</text>
+        <text x="616" y="224" fill="#9daec4" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle">elm.py</text>
+        <rect x="796" y="172" width="160" height="64" rx="6" fill="#0b121c"/>
+        <rect x="796" y="172" width="160" height="64" rx="6" fill="#e7edf5" stroke="#e7edf5" stroke-width="1" fill-opacity="0.03" stroke-opacity="0.30"/>
+        <rect x="804" y="178" width="48" height="12" rx="2" fill="none" stroke="#e7edf5" stroke-width="0.8" stroke-opacity="0.30"/>
+        <text x="828" y="187" fill="#9daec4" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">HARDWARE</text>
+        <text x="876" y="208" fill="#e7edf5" font-size="12" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">OBD2 adapter</text>
+        <text x="876" y="224" fill="#9daec4" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle">ELM327 · Bluetooth LE</text>
+        <rect x="796" y="308" width="160" height="64" rx="6" fill="#0b121c"/>
+        <rect x="796" y="308" width="160" height="64" rx="6" fill="#e7edf5" stroke="#e7edf5" stroke-width="1" fill-opacity="0.03" stroke-opacity="0.30"/>
+        <rect x="804" y="314" width="23" height="12" rx="2" fill="none" stroke="#e7edf5" stroke-width="0.8" stroke-opacity="0.30"/>
+        <text x="815.5" y="323" fill="#9daec4" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">CAR</text>
+        <text x="876" y="344" fill="#e7edf5" font-size="12" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Car’s computers</text>
+        <text x="876" y="360" fill="#9daec4" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle">engine, brakes, airbags…</text>
+        <rect x="40" y="308" width="160" height="64" rx="6" fill="#0b121c"/>
+        <rect x="40" y="308" width="160" height="64" rx="6" fill="#111b29" stroke="#e7edf5" stroke-width="1"/>
+        <rect x="48" y="314" width="33" height="12" rx="2" fill="none" stroke="#e7edf5" stroke-width="0.8" stroke-opacity="0.30"/>
+        <text x="64.5" y="323" fill="#9daec4" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">LOGIC</text>
+        <text x="120" y="344" fill="#e7edf5" font-size="12" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Readings and report</text>
+        <text x="120" y="360" fill="#9daec4" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle">pids.py · health.py</text>
+        <rect x="288" y="308" width="160" height="64" rx="6" fill="#0b121c"/>
+        <rect x="288" y="308" width="160" height="64" rx="6" fill="#111b29" stroke="#e7edf5" stroke-width="1"/>
+        <rect x="296" y="314" width="33" height="12" rx="2" fill="none" stroke="#e7edf5" stroke-width="0.8" stroke-opacity="0.30"/>
+        <text x="312.5" y="323" fill="#9daec4" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">LOGIC</text>
+        <text x="368" y="344" fill="#e7edf5" font-size="12" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Car data and codes</text>
+        <text x="368" y="360" fill="#9daec4" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle">garage.py</text>
+        <rect x="288" y="444" width="160" height="64" rx="6" fill="#0b121c"/>
+        <rect x="288" y="444" width="160" height="64" rx="6" fill="#e7edf5" stroke="#9daec4" stroke-width="1" fill-opacity="0.05"/>
+        <rect x="296" y="450" width="33" height="12" rx="2" fill="none" stroke="#e7edf5" stroke-width="0.8" stroke-opacity="0.30"/>
+        <text x="312.5" y="459" fill="#9daec4" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">FILES</text>
+        <text x="368" y="480" fill="#e7edf5" font-size="12" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">Car folder</text>
+        <text x="368" y="496" fill="#9daec4" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle">car.json · dataset.json</text>
+        <line x1="24" y1="544" x2="976" y2="544" stroke="#e7edf5" stroke-width="0.8" stroke-opacity="0.10"/>
+        <text x="24" y="563" fill="#9daec4" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">LEGEND</text>
+        <rect x="104" y="554" width="16" height="12" rx="2" fill="#6ea8ff" stroke="#6ea8ff" stroke-width="1" fill-opacity="0.10"/>
+        <text x="128" y="564" fill="#9daec4" font-size="9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">The app itself</text>
+        <line x1="312" y1="560" x2="344" y2="560" stroke="#9daec4" stroke-width="1.2" marker-end="url(#architecture-arrow)"/>
+        <text x="352" y="564" fill="#9daec4" font-size="9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Uses, or sends a request to</text>
+        <line x1="536" y1="560" x2="568" y2="560" stroke="#9daec4" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#architecture-arrow)"/>
+        <text x="576" y="564" fill="#9daec4" font-size="9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Optional, and the only part that sends your data online</text>
+      </svg>
